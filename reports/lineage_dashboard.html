@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lineage dashboard: Online Shoppers schema iterations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#eef2f1;--panel:#ffffff;--ink:#1f2a30;--muted:#566870;
+--rule:#c9d3d5;--artifact:#2c6e9b;--tfx:#7a5c1e;--lab:#2f7d57;--alert:#a63d40;--ok:#2f7d57;}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#141a1c;--panel:#1c2427;
+--ink:#e2e9eb;--muted:#9fb0b6;--rule:#33424a;--artifact:#79aed6;--tfx:#d1ad6a;--lab:#7cc59d;
+--alert:#e48a8c;--ok:#7cc59d;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+font-size:16px;line-height:1.55}
+main{max-width:1100px;margin:0 auto;padding:40px 24px 64px}
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 6px;font-weight:600}
+h2{font-size:1.25rem;margin:48px 0 12px;font-weight:600}
+p{max-width:75ch}
+.lede{color:var(--muted);margin:0 0 24px}
+.graph{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px;
+overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:18px;color:var(--muted);font-size:.9rem;margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;
+margin-right:6px;vertical-align:-1px;background:var(--c)}
+.iterations{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.iteration{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--c);
+border-radius:6px;padding:16px 18px}
+.iteration h3{margin:0 0 4px;font-size:1.05rem}
+.iteration .meta{color:var(--muted);font-size:.9rem;margin:0 0 10px}
+.iteration ul{margin:0;padding-left:18px}
+.count{font-variant-numeric:tabular-nums;font-weight:600}
+.scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600}
+tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right}
+.flag{color:var(--alert);font-weight:600}
+.pass{color:var(--ok);font-weight:600}
+dl{margin:0}
+dt{font-weight:600;margin-top:16px}
+dd{margin:4px 0 0;color:var(--ink);max-width:80ch}
+footer{margin-top:56px;color:var(--muted);font-size:.85rem}
+</style></head>
+<body><main>
+<h1>What the metadata store knows about this run</h1>
+<p class="lede">13 artifacts and 12 executions in the run's metadata store
+(<code>reports/metadata.sqlite</code>), generated 2026-12-04 00:31 UTC.
+Every table below is read back from that store.</p>
+
+<div class="graph"><pre class="mermaid">flowchart LR
+  a1([&quot;Examples 1&quot;])
+  a2([&quot;ExampleStatistics 2&quot;])
+  a3([&quot;Schema 3&quot;])
+  a4([&quot;Examples 4&quot;])
+  a5([&quot;ExampleStatistics 5&quot;])
+  a6([&quot;ServingAnomalies 6&quot;])
+  a7([&quot;Schema 7&quot;])
+  a8([&quot;ExampleAnomalies 8&quot;])
+  a9([&quot;ServingAnomalies 9&quot;])
+  a10([&quot;Model 10&quot;])
+  a11([&quot;ModelRun 11&quot;])
+  a12([&quot;ModelEvaluation 12&quot;])
+  a13([&quot;ModelBlessing 13&quot;])
+  e1[&quot;CsvExampleGen 1&quot;]
+  e2[&quot;StatisticsGen 2&quot;]
+  e3[&quot;SchemaGen 3&quot;]
+  e4[&quot;NewBatchExampleGen 4&quot;]
+  e5[&quot;NewBatchStatisticsGen 5&quot;]
+  e6[&quot;ServingValidation 6&quot;]
+  e7[&quot;ImportSchemaGen 7&quot;]
+  e8[&quot;SchemaCuration 8&quot;]
+  e9[&quot;ExampleValidator 9&quot;]
+  e10[&quot;ServingValidation 10&quot;]
+  e11[&quot;Trainer 11&quot;]
+  e12[&quot;Evaluator 12&quot;]
+  a1 --&gt;|examples| e11
+  a1 --&gt;|examples| e12
+  a1 --&gt;|examples| e2
+  a10 --&gt;|model| e12
+  a2 --&gt;|previous_statistics| e10
+  a2 --&gt;|statistics| e3
+  a2 --&gt;|statistics| e9
+  a3 --&gt;|schema| e6
+  a3 --&gt;|inferred_schema| e8
+  a4 --&gt;|examples| e5
+  a5 --&gt;|statistics| e10
+  a5 --&gt;|statistics| e6
+  a7 --&gt;|schema| e10
+  a7 --&gt;|schema| e11
+  a7 --&gt;|schema| e9
+  e1 --&gt;|examples| a1
+  e10 --&gt;|anomalies| a9
+  e11 --&gt;|model| a10
+  e11 --&gt;|model_run| a11
+  e12 --&gt;|evaluation| a12
+  e12 --&gt;|blessing| a13
+  e2 --&gt;|statistics| a2
+  e3 --&gt;|schema| a3
+  e4 --&gt;|examples| a4
+  e5 --&gt;|statistics| a5
+  e6 --&gt;|anomalies| a6
+  e7 --&gt;|schema| a7
+  e8 --&gt;|curated_schema| a7
+  e9 --&gt;|anomalies| a8
+  classDef artifact fill:#dbe8f2,stroke:#2c6e9b,color:#1f2a30
+  classDef tfx fill:#f1e6cf,stroke:#7a5c1e,color:#1f2a30
+  classDef lab fill:#d6eedf,stroke:#2f7d57,color:#1f2a30
+  class a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12,a13 artifact
+  class e1,e2,e3,e4,e5,e7,e9,e11,e12 tfx
+  class e6,e8,e10 lab
+  style a10 stroke-width:3px</pre>
+<div class="legend"><span style="--c:var(--artifact)">Artifact</span>
+<span style="--c:var(--tfx)">TFX component run</span>
+<span style="--c:var(--lab)">Recorded by this lab with the raw MLMD API</span></div></div>
+
+<h2>Two schemas, one new batch</h2>
+<p>The Oct-Dec batch was validated twice: once against the schema TFX inferred from Feb-Sep,
+once against the curated schema in the SERVING environment with drift checks against the
+training batch.</p>
+<div class="iterations"><section class="iteration" style="--c:var(--alert)"><h3>Iteration 1: inferred schema</h3><p class="meta">Schema v1 inferred, artifact 3; environment none; <span class="count">2</span> anomalies</p><ul><li><strong>Month</strong>: Unexpected string values</li><li><strong>Revenue</strong>: Column dropped</li></ul></section><section class="iteration" style="--c:var(--ok)"><h3>Iteration 2: curated schema</h3><p class="meta">Schema v2 curated, artifact 7; environment SERVING; <span class="count">2</span> anomalies</p><ul><li><strong>PageValues</strong>: High approximate Jensen-Shannon divergence between current and previous</li><li><strong>ProductRelated_Duration</strong>: High approximate Jensen-Shannon divergence between current and previous</li></ul></section></div>
+
+<h2>What changed in the schema, and why</h2>
+<div class="scroll"><table><thead><tr><th>Feature</th><th>Change</th><th>Before</th><th>After</th><th>Reason</th></tr></thead><tbody><tr><td>BounceRates</td><td>bounds</td><td>none</td><td>[0, 1]</td><td>A rate is a share of page views, so it has to sit in [0, 1].</td></tr><tr><td>ExitRates</td><td>bounds</td><td>none</td><td>[0, 1]</td><td>A rate is a share of page views, so it has to sit in [0, 1].</td></tr><tr><td>SpecialDay</td><td>bounds</td><td>none</td><td>[0, 1]</td><td>UCI defines SpecialDay as closeness to a special day, scaled from 0 to 1.</td></tr><tr><td>Administrative_Duration</td><td>bounds</td><td>none</td><td>[0, inf]</td><td>Time on a page type cannot be negative. No upper bound: long sessions are rare but real.</td></tr><tr><td>Informational_Duration</td><td>bounds</td><td>none</td><td>[0, inf]</td><td>Time on a page type cannot be negative. No upper bound: long sessions are rare but real.</td></tr><tr><td>ProductRelated_Duration</td><td>bounds</td><td>none</td><td>[0, inf]</td><td>Time on a page type cannot be negative. No upper bound: long sessions are rare but real.</td></tr><tr><td>PageValues</td><td>bounds</td><td>none</td><td>[0, inf]</td><td>Page value is an average of past transaction values, so it cannot be negative.</td></tr><tr><td>Administrative</td><td>bounds</td><td>none</td><td>[0, inf]</td><td>Page counts cannot be negative.</td></tr><tr><td>Informational</td><td>bounds</td><td>none</td><td>[0, inf]</td><td>Page counts cannot be negative.</td></tr><tr><td>ProductRelated</td><td>bounds</td><td>none</td><td>[0, inf]</td><td>Page counts cannot be negative.</td></tr><tr><td>Weekend</td><td>bounds</td><td>none</td><td>[0, 1]</td><td>Weekend is a 0/1 flag after prepare_data.py.</td></tr><tr><td>Revenue</td><td>bounds</td><td>none</td><td>[0, 1]</td><td>Revenue is a 0/1 label after prepare_data.py.</td></tr><tr><td>Month</td><td>domain</td><td>7 values</td><td>12 values</td><td>Months are a closed set. The inferred schema only knew the months in the training batch, so later months looked like bad data. Added: Jan, Apr, Oct, Nov, Dec.</td></tr><tr><td>VisitorType</td><td>domain</td><td>3 values</td><td>3 values</td><td>Pinned to the three values UCI documents, so a new value is still flagged. Added: none.</td></tr><tr><td>Revenue</td><td>environment</td><td>required everywhere</td><td>not in SERVING</td><td>Serving data never has the label. TRAINING and SERVING environments were declared and the label excluded from SERVING, so its absence is not an anomaly there.</td></tr><tr><td>VisitorType</td><td>drift check</td><td>none</td><td>L-infinity &lt;= 0.1</td><td>A shift in the visitor mix changes who the model is scoring.</td></tr><tr><td>PageValues</td><td>drift check</td><td>none</td><td>JS divergence &lt;= 0.1</td><td>Engagement signal for a purchase; a shifted distribution means a different kind of session.</td></tr><tr><td>ProductRelated_Duration</td><td>drift check</td><td>none</td><td>JS divergence &lt;= 0.1</td><td>Engagement signal for a purchase; a shifted distribution means a different kind of session.</td></tr><tr><td>Month</td><td>drift check (left out)</td><td>none</td><td>none</td><td>Batches are cut by month, so Month always shifts completely between batches. A drift check on it would fire on every batch and carry no information.</td></tr><tr><td>OperatingSystems</td><td>left as inferred</td><td>none</td><td>none</td><td>Opaque ID codes. A new code in a later month is not an error by itself.</td></tr><tr><td>Browser</td><td>left as inferred</td><td>none</td><td>none</td><td>Opaque ID codes. A new code in a later month is not an error by itself.</td></tr><tr><td>Region</td><td>left as inferred</td><td>none</td><td>none</td><td>Opaque ID codes. A new code in a later month is not an error by itself.</td></tr><tr><td>TrafficType</td><td>left as inferred</td><td>none</td><td>none</td><td>Opaque ID codes. A new code in a later month is not an error by itself.</td></tr></tbody></table></div>
+
+<h2>Drift in the new batch</h2>
+<div class="scroll"><table><thead><tr><th>Feature</th><th>Measure</th><th class="num">Value</th><th class="num">Threshold</th><th>Flagged</th></tr></thead><tbody><tr><td>PageValues</td><td>JENSEN_SHANNON_DIVERGENCE</td><td class="num">0.121</td><td class="num">0.100</td><td><span class="flag">yes</span></td></tr><tr><td>ProductRelated_Duration</td><td>JENSEN_SHANNON_DIVERGENCE</td><td class="num">0.267</td><td class="num">0.100</td><td><span class="flag">yes</span></td></tr><tr><td>VisitorType</td><td>L_INFTY</td><td class="num">0.062</td><td class="num">0.100</td><td>no</td></tr></tbody></table></div>
+
+<h2>Model, by slice</h2>
+<p>Keras classifier trained by the TFX Trainer on the curated schema, evaluated by the TFX
+Evaluator on the held-out Feb-Sep split. Lineage check <span class="pass">passed</span>: the Trainer read schema
+artifact 7, the curated schema is
+7.</p>
+<div class="scroll"><table><thead><tr><th>Slice</th><th class="num">Examples</th><th class="num">AUC</th><th class="num">Accuracy</th><th class="num">Precision</th><th class="num">Recall</th></tr></thead><tbody><tr><td>Overall</td><td class="num">2,288</td><td class="num">0.963</td><td class="num">0.929</td><td class="num">0.703</td><td class="num">0.646</td></tr><tr><td>VisitorType = New_Visitor</td><td class="num">241</td><td class="num">0.975</td><td class="num">0.950</td><td class="num">0.855</td><td class="num">0.967</td></tr><tr><td>VisitorType = Returning_Visitor</td><td class="num">2,047</td><td class="num">0.957</td><td class="num">0.926</td><td class="num">0.641</td><td class="num">0.548</td></tr><tr><td>Weekend = 0</td><td class="num">1,781</td><td class="num">0.964</td><td class="num">0.931</td><td class="num">0.672</td><td class="num">0.643</td></tr><tr><td>Weekend = 1</td><td class="num">507</td><td class="num">0.959</td><td class="num">0.919</td><td class="num">0.785</td><td class="num">0.654</td></tr></tbody></table></div>
+
+<h2>Questions answered from the store</h2>
+<dl><dt>Which dataset did the model train on?</dt><dd>Examples artifact 1 (/work/pipeline/CsvExampleGen/examples/1), produced by execution 1 reading /lab/data/train.</dd><dt>Which schema did it train on?</dt><dd>Schema artifact 7 (curated v2), derived from inferred schema 3 by SchemaCuration execution 8.</dd><dt>What were the hyperparameters?</dt><dd>custom_config = {&quot;batch_size&quot;: 64, &quot;categorical_features&quot;: [&quot;Month&quot;, &quot;VisitorType&quot;], &quot;dropout&quot;: 0.2, &quot;epochs&quot;: 10, &quot;hidden_units&quot;: [32, 16], &quot;label&quot;: &quot;Revenue&quot;, &quot;learning_rate&quot;: 0.001, &quot;log_features&quot;: [&quot;Administrative&quot;, &quot;Informational&quot;, &quot;ProductRelated&quot;, &quot;Administrative_Duration&quot;, &quot;Informational_Duration&quot;, &quot;ProductRelated_Duration&quot;, &quot;PageValues&quot;], &quot;seed&quot;: 42, &quot;unit_features&quot;: [&quot;BounceRates&quot;, &quot;ExitRates&quot;, &quot;SpecialDay&quot;, &quot;Weekend&quot;]}; train_args = {
+  &quot;num_steps&quot;: 800
+}; eval_args = {
+  &quot;num_steps&quot;: 30
+}.</dd><dt>Which pipeline run created the model?</dt><dd>Contexts of the Trainer execution: pipeline &#x27;shoppers_mlmd_lab&#x27;; SchemaIteration &#x27;iteration-2&#x27;; run &#x27;shoppers_mlmd_lab.2026-12-04T00:31:02.384118&#x27;; component_run &#x27;shoppers_mlmd_lab.2026-12-04T00:31:02.384118.Trainer&#x27;.</dd><dt>Which training run led to this model?</dt><dd>Trainer execution 11, completed 2026-12-04 00:31:28 UTC.</dd><dt>Which version of TensorFlow created this model?</dt><dd>TensorFlow 2.15.1 (custom property on the model artifact), TFX 1.15.0.</dd><dt>When was the failed model pushed?</dt><dd>Not applicable: this pipeline has no Pusher. The model&#x27;s last downstream step is Evaluator execution 12.</dd></dl>
+
+<h2>Data</h2>
+<div class="scroll"><table><thead><tr><th>Batch</th><th class="num">Rows</th><th>Months</th><th class="num">Purchase rate</th></tr></thead><tbody><tr><td>train (Feb-Sep)</td><td class="num">7056</td><td>Feb, Mar, May, Jun, Jul, Aug, Sep</td><td class="num">0.116</td></tr><tr><td>new batch (Oct-Dec)</td><td class="num">5274</td><td>Oct, Nov, Dec</td><td class="num">0.207</td></tr></tbody></table></div>
+
+<footer>tfx 1.15.0, tensorflow 2.15.1, tensorflow-data-validation 1.15.1, tensorflow-model-analysis 0.46.0, ml-metadata 1.15.0, tensorflow-metadata 1.15.0</footer>
+</main>
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs";
+const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+mermaid.initialize({startOnLoad: true, theme: dark ? "dark" : "default", securityLevel: "strict"});
+</script>
+</body></html>

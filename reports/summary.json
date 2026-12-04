@@ -1,0 +1,421 @@
+{
+  "generated_at": "2026-12-04 00:31 UTC",
+  "versions": {
+    "tfx": "1.15.0",
+    "tensorflow": "2.15.1",
+    "tensorflow-data-validation": "1.15.1",
+    "tensorflow-model-analysis": "0.46.0",
+    "ml-metadata": "1.15.0",
+    "tensorflow-metadata": "1.15.0"
+  },
+  "data": {
+    "source": "https://archive.ics.uci.edu/static/public/468/online+shoppers+purchasing+intention+dataset.zip",
+    "rows_total": 12330,
+    "purchase_rate_total": 0.1547,
+    "splits": {
+      "train (Feb-Sep)": {
+        "rows": 7056,
+        "months": [
+          "Feb",
+          "Mar",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep"
+        ],
+        "purchase_rate": 0.1158
+      },
+      "new batch (Oct-Dec)": {
+        "rows": 5274,
+        "months": [
+          "Oct",
+          "Nov",
+          "Dec"
+        ],
+        "purchase_rate": 0.2069
+      }
+    },
+    "month_counts": {
+      "Feb": 184,
+      "Mar": 1907,
+      "May": 3364,
+      "Jun": 288,
+      "Jul": 432,
+      "Aug": 433,
+      "Sep": 448,
+      "Oct": 549,
+      "Nov": 2998,
+      "Dec": 1727
+    }
+  },
+  "inventory": {
+    "artifacts": {
+      "ExampleAnomalies": 1,
+      "ExampleStatistics": 2,
+      "Examples": 2,
+      "Model": 1,
+      "ModelBlessing": 1,
+      "ModelEvaluation": 1,
+      "ModelRun": 1,
+      "Schema": 2,
+      "ServingAnomalies": 2
+    },
+    "executions": {
+      "CsvExampleGen": 2,
+      "Evaluator": 1,
+      "ExampleValidator": 1,
+      "ImportSchemaGen": 1,
+      "SchemaCuration": 1,
+      "SchemaGen": 1,
+      "ServingValidation": 2,
+      "StatisticsGen": 2,
+      "Trainer": 1
+    },
+    "contexts": 21
+  },
+  "changes": [
+    {
+      "feature": "BounceRates",
+      "change": "bounds",
+      "before": "none",
+      "after": "[0, 1]",
+      "reason": "A rate is a share of page views, so it has to sit in [0, 1]."
+    },
+    {
+      "feature": "ExitRates",
+      "change": "bounds",
+      "before": "none",
+      "after": "[0, 1]",
+      "reason": "A rate is a share of page views, so it has to sit in [0, 1]."
+    },
+    {
+      "feature": "SpecialDay",
+      "change": "bounds",
+      "before": "none",
+      "after": "[0, 1]",
+      "reason": "UCI defines SpecialDay as closeness to a special day, scaled from 0 to 1."
+    },
+    {
+      "feature": "Administrative_Duration",
+      "change": "bounds",
+      "before": "none",
+      "after": "[0, inf]",
+      "reason": "Time on a page type cannot be negative. No upper bound: long sessions are rare but real."
+    },
+    {
+      "feature": "Informational_Duration",
+      "change": "bounds",
+      "before": "none",
+      "after": "[0, inf]",
+      "reason": "Time on a page type cannot be negative. No upper bound: long sessions are rare but real."
+    },
+    {
+      "feature": "ProductRelated_Duration",
+      "change": "bounds",
+      "before": "none",
+      "after": "[0, inf]",
+      "reason": "Time on a page type cannot be negative. No upper bound: long sessions are rare but real."
+    },
+    {
+      "feature": "PageValues",
+      "change": "bounds",
+      "before": "none",
+      "after": "[0, inf]",
+      "reason": "Page value is an average of past transaction values, so it cannot be negative."
+    },
+    {
+      "feature": "Administrative",
+      "change": "bounds",
+      "before": "none",
+      "after": "[0, inf]",
+      "reason": "Page counts cannot be negative."
+    },
+    {
+      "feature": "Informational",
+      "change": "bounds",
+      "before": "none",
+      "after": "[0, inf]",
+      "reason": "Page counts cannot be negative."
+    },
+    {
+      "feature": "ProductRelated",
+      "change": "bounds",
+      "before": "none",
+      "after": "[0, inf]",
+      "reason": "Page counts cannot be negative."
+    },
+    {
+      "feature": "Weekend",
+      "change": "bounds",
+      "before": "none",
+      "after": "[0, 1]",
+      "reason": "Weekend is a 0/1 flag after prepare_data.py."
+    },
+    {
+      "feature": "Revenue",
+      "change": "bounds",
+      "before": "none",
+      "after": "[0, 1]",
+      "reason": "Revenue is a 0/1 label after prepare_data.py."
+    },
+    {
+      "feature": "Month",
+      "change": "domain",
+      "before": "7 values",
+      "after": "12 values",
+      "reason": "Months are a closed set. The inferred schema only knew the months in the training batch, so later months looked like bad data. Added: Jan, Apr, Oct, Nov, Dec."
+    },
+    {
+      "feature": "VisitorType",
+      "change": "domain",
+      "before": "3 values",
+      "after": "3 values",
+      "reason": "Pinned to the three values UCI documents, so a new value is still flagged. Added: none."
+    },
+    {
+      "feature": "Revenue",
+      "change": "environment",
+      "before": "required everywhere",
+      "after": "not in SERVING",
+      "reason": "Serving data never has the label. TRAINING and SERVING environments were declared and the label excluded from SERVING, so its absence is not an anomaly there."
+    },
+    {
+      "feature": "VisitorType",
+      "change": "drift check",
+      "before": "none",
+      "after": "L-infinity <= 0.1",
+      "reason": "A shift in the visitor mix changes who the model is scoring."
+    },
+    {
+      "feature": "PageValues",
+      "change": "drift check",
+      "before": "none",
+      "after": "JS divergence <= 0.1",
+      "reason": "Engagement signal for a purchase; a shifted distribution means a different kind of session."
+    },
+    {
+      "feature": "ProductRelated_Duration",
+      "change": "drift check",
+      "before": "none",
+      "after": "JS divergence <= 0.1",
+      "reason": "Engagement signal for a purchase; a shifted distribution means a different kind of session."
+    },
+    {
+      "feature": "Month",
+      "change": "drift check (left out)",
+      "before": "none",
+      "after": "none",
+      "reason": "Batches are cut by month, so Month always shifts completely between batches. A drift check on it would fire on every batch and carry no information."
+    },
+    {
+      "feature": "OperatingSystems",
+      "change": "left as inferred",
+      "before": "none",
+      "after": "none",
+      "reason": "Opaque ID codes. A new code in a later month is not an error by itself."
+    },
+    {
+      "feature": "Browser",
+      "change": "left as inferred",
+      "before": "none",
+      "after": "none",
+      "reason": "Opaque ID codes. A new code in a later month is not an error by itself."
+    },
+    {
+      "feature": "Region",
+      "change": "left as inferred",
+      "before": "none",
+      "after": "none",
+      "reason": "Opaque ID codes. A new code in a later month is not an error by itself."
+    },
+    {
+      "feature": "TrafficType",
+      "change": "left as inferred",
+      "before": "none",
+      "after": "none",
+      "reason": "Opaque ID codes. A new code in a later month is not an error by itself."
+    }
+  ],
+  "iterations": [
+    {
+      "label": "Iteration 1: inferred schema",
+      "schema_version": "v1 inferred",
+      "schema_id": 3,
+      "environment": "none",
+      "anomalies": [
+        {
+          "feature": "Month",
+          "severity": "ERROR",
+          "short": "Unexpected string values",
+          "description": "Examples contain values missing from the schema: Dec (~32%), Nov (~56%), Oct (~10%). "
+        },
+        {
+          "feature": "Revenue",
+          "severity": "ERROR",
+          "short": "Column dropped",
+          "description": "Column is completely missing"
+        }
+      ],
+      "drift": [],
+      "iteration": 1
+    },
+    {
+      "label": "Iteration 2: curated schema",
+      "schema_version": "v2 curated",
+      "schema_id": 7,
+      "environment": "SERVING",
+      "anomalies": [
+        {
+          "feature": "PageValues",
+          "severity": "ERROR",
+          "short": "High approximate Jensen-Shannon divergence between current and previous",
+          "description": "The approximate Jensen-Shannon divergence between current and previous is 0.12114 (up to six significant digits), above the threshold 0.1."
+        },
+        {
+          "feature": "ProductRelated_Duration",
+          "severity": "ERROR",
+          "short": "High approximate Jensen-Shannon divergence between current and previous",
+          "description": "The approximate Jensen-Shannon divergence between current and previous is 0.267295 (up to six significant digits), above the threshold 0.1."
+        }
+      ],
+      "drift": [
+        {
+          "feature": "PageValues",
+          "measure": "JENSEN_SHANNON_DIVERGENCE",
+          "value": 0.1211,
+          "threshold": 0.1,
+          "flagged": true
+        },
+        {
+          "feature": "ProductRelated_Duration",
+          "measure": "JENSEN_SHANNON_DIVERGENCE",
+          "value": 0.2673,
+          "threshold": 0.1,
+          "flagged": true
+        },
+        {
+          "feature": "VisitorType",
+          "measure": "L_INFTY",
+          "value": 0.0616,
+          "threshold": 0.1,
+          "flagged": false
+        }
+      ],
+      "iteration": 2
+    }
+  ],
+  "training_validation": {
+    "train": [],
+    "eval": []
+  },
+  "model": {
+    "model_id": 10,
+    "trainer_execution_id": 11,
+    "slices": [
+      {
+        "slice": "Overall",
+        "metrics": {
+          "auc": 0.9627418070095585,
+          "accuracy": 0.9287587404251099,
+          "loss": 0.15133939683437347,
+          "example_count": 2288.0,
+          "binary_accuracy": 0.9287587412587412,
+          "precision": 0.702928870292887,
+          "recall": 0.6461538461538462
+        }
+      },
+      {
+        "slice": "VisitorType = New_Visitor",
+        "metrics": {
+          "auc": 0.9746812386156648,
+          "accuracy": 0.9502074718475342,
+          "loss": 0.16850434243679047,
+          "example_count": 241.0,
+          "binary_accuracy": 0.950207468879668,
+          "precision": 0.855072463768116,
+          "recall": 0.9672131147540983
+        }
+      },
+      {
+        "slice": "VisitorType = Returning_Visitor",
+        "metrics": {
+          "auc": 0.9568989427657771,
+          "accuracy": 0.9262335300445557,
+          "loss": 0.14931850135326385,
+          "example_count": 2047.0,
+          "binary_accuracy": 0.9262335124572545,
+          "precision": 0.6411764705882353,
+          "recall": 0.5477386934673367
+        }
+      },
+      {
+        "slice": "Weekend = 0",
+        "metrics": {
+          "auc": 0.9639798912782026,
+          "accuracy": 0.931499183177948,
+          "loss": 0.1422862857580185,
+          "example_count": 1781.0,
+          "binary_accuracy": 0.93149915777653,
+          "precision": 0.6724137931034483,
+          "recall": 0.6428571428571429
+        }
+      },
+      {
+        "slice": "Weekend = 1",
+        "metrics": {
+          "auc": 0.9591178052716512,
+          "accuracy": 0.9191321730613708,
+          "loss": 0.1831413060426712,
+          "example_count": 507.0,
+          "binary_accuracy": 0.9191321499013807,
+          "precision": 0.7846153846153846,
+          "recall": 0.6538461538461539
+        }
+      }
+    ]
+  },
+  "lineage_check": {
+    "trainer_schema_ids": [
+      7
+    ],
+    "curated_schema_id": 7,
+    "inferred_schema_id": 3,
+    "upstream_schema_ids": [
+      3,
+      7
+    ],
+    "passed": true
+  },
+  "questions": [
+    {
+      "q": "Which dataset did the model train on?",
+      "a": "Examples artifact 1 (/work/pipeline/CsvExampleGen/examples/1), produced by execution 1 reading /lab/data/train."
+    },
+    {
+      "q": "Which schema did it train on?",
+      "a": "Schema artifact 7 (curated v2), derived from inferred schema 3 by SchemaCuration execution 8."
+    },
+    {
+      "q": "What were the hyperparameters?",
+      "a": "custom_config = {\"batch_size\": 64, \"categorical_features\": [\"Month\", \"VisitorType\"], \"dropout\": 0.2, \"epochs\": 10, \"hidden_units\": [32, 16], \"label\": \"Revenue\", \"learning_rate\": 0.001, \"log_features\": [\"Administrative\", \"Informational\", \"ProductRelated\", \"Administrative_Duration\", \"Informational_Duration\", \"ProductRelated_Duration\", \"PageValues\"], \"seed\": 42, \"unit_features\": [\"BounceRates\", \"ExitRates\", \"SpecialDay\", \"Weekend\"]}; train_args = {\n  \"num_steps\": 800\n}; eval_args = {\n  \"num_steps\": 30\n}."
+    },
+    {
+      "q": "Which pipeline run created the model?",
+      "a": "Contexts of the Trainer execution: pipeline 'shoppers_mlmd_lab'; SchemaIteration 'iteration-2'; run 'shoppers_mlmd_lab.2026-12-04T00:31:02.384118'; component_run 'shoppers_mlmd_lab.2026-12-04T00:31:02.384118.Trainer'."
+    },
+    {
+      "q": "Which training run led to this model?",
+      "a": "Trainer execution 11, completed 2026-12-04 00:31:28 UTC."
+    },
+    {
+      "q": "Which version of TensorFlow created this model?",
+      "a": "TensorFlow 2.15.1 (custom property on the model artifact), TFX 1.15.0."
+    },
+    {
+      "q": "When was the failed model pushed?",
+      "a": "Not applicable: this pipeline has no Pusher. The model's last downstream step is Evaluator execution 12."
+    }
+  ],
+  "mermaid": "flowchart LR\n  a1([\"Examples 1\"])\n  a2([\"ExampleStatistics 2\"])\n  a3([\"Schema 3\"])\n  a4([\"Examples 4\"])\n  a5([\"ExampleStatistics 5\"])\n  a6([\"ServingAnomalies 6\"])\n  a7([\"Schema 7\"])\n  a8([\"ExampleAnomalies 8\"])\n  a9([\"ServingAnomalies 9\"])\n  a10([\"Model 10\"])\n  a11([\"ModelRun 11\"])\n  a12([\"ModelEvaluation 12\"])\n  a13([\"ModelBlessing 13\"])\n  e1[\"CsvExampleGen 1\"]\n  e2[\"StatisticsGen 2\"]\n  e3[\"SchemaGen 3\"]\n  e4[\"NewBatchExampleGen 4\"]\n  e5[\"NewBatchStatisticsGen 5\"]\n  e6[\"ServingValidation 6\"]\n  e7[\"ImportSchemaGen 7\"]\n  e8[\"SchemaCuration 8\"]\n  e9[\"ExampleValidator 9\"]\n  e10[\"ServingValidation 10\"]\n  e11[\"Trainer 11\"]\n  e12[\"Evaluator 12\"]\n  a1 -->|examples| e11\n  a1 -->|examples| e12\n  a1 -->|examples| e2\n  a10 -->|model| e12\n  a2 -->|previous_statistics| e10\n  a2 -->|statistics| e3\n  a2 -->|statistics| e9\n  a3 -->|schema| e6\n  a3 -->|inferred_schema| e8\n  a4 -->|examples| e5\n  a5 -->|statistics| e10\n  a5 -->|statistics| e6\n  a7 -->|schema| e10\n  a7 -->|schema| e11\n  a7 -->|schema| e9\n  e1 -->|examples| a1\n  e10 -->|anomalies| a9\n  e11 -->|model| a10\n  e11 -->|model_run| a11\n  e12 -->|evaluation| a12\n  e12 -->|blessing| a13\n  e2 -->|statistics| a2\n  e3 -->|schema| a3\n  e4 -->|examples| a4\n  e5 -->|statistics| a5\n  e6 -->|anomalies| a6\n  e7 -->|schema| a7\n  e8 -->|curated_schema| a7\n  e9 -->|anomalies| a8\n  classDef artifact fill:#dbe8f2,stroke:#2c6e9b,color:#1f2a30\n  classDef tfx fill:#f1e6cf,stroke:#7a5c1e,color:#1f2a30\n  classDef lab fill:#d6eedf,stroke:#2f7d57,color:#1f2a30\n  class a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12,a13 artifact\n  class e1,e2,e3,e4,e5,e7,e9,e11,e12 tfx\n  class e6,e8,e10 lab\n  style a10 stroke-width:3px"
+}

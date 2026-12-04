@@ -1,0 +1,7 @@
+# Notebook and test tools, installed after the TFX stack with that stack held fixed.
+# No version ranges: the TFX stack already installs jupyterlab, nbconvert and ipykernel,
+# and the constraints file keeps whatever versions it chose.
+jupyterlab
+nbconvert
+ipykernel
+pytest

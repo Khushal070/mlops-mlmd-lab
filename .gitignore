@@ -1,0 +1,9 @@
+# downloaded and generated data (prepare_data.py rebuilds it)
+data/
+# TFX outputs and the metadata store (reports/ keeps what was read from them)
+pipeline/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/

@@ -1,0 +1,35 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      # The tested modules need only ml-metadata and tensorflow-metadata, not TFX.
+      # Versions come from the lock file built in the Docker image, so CI matches the run.
+      - name: Install
+        run: |
+          grep -v " @ " requirements-lock.txt > constraints.txt
+          pip install -c constraints.txt ml-metadata tensorflow-metadata pytest
+      - name: Test
+        run: pytest -q
+      - name: Check the committed notebook ran end to end
+        run: |
+          python - <<'PY'
+          import json
+          nb = json.load(open("mlmd_iterative_schema_shoppers.ipynb"))
+          code = [c for c in nb["cells"] if c["cell_type"] == "code"]
+          missing = [i for i, c in enumerate(code) if c.get("execution_count") is None]
+          errors = [i for i, c in enumerate(code) for o in c.get("outputs", [])
+                    if o.get("output_type") == "error"]
+          assert not missing, f"code cells never executed: {missing}"
+          assert not errors, f"code cells with errors: {errors}"
+          print(f"{len(code)} code cells executed, no errors")
+          PY
