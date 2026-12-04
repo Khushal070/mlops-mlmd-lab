@@ -1,6 +1,6 @@
 # Iterative Schema Curation and Lineage with TFX and ML Metadata
 
-![ci](https://github.com/Khushal070/mlops-mlmd-lab/actions/workflows/ci.yml/badge.svg)
+![ci](https://github.com/Khushal070/mlops-mlmd-lab/actions/workflows/ci.yml/badge.svg?branch=main&event=push)
 
 Author: Khushal Trivedi ([@Khushal070](https://github.com/Khushal070)).
 
